@@ -1,0 +1,182 @@
+<!DOCTYPE html>
+<html lang="es">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>ATM - Banca Territorial</title>
+    <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/css/bootstrap.min.css" rel="stylesheet">
+    <link rel="stylesheet" href="./css/estilos.css">
+    <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/bootstrap-icons/font/bootstrap-icons.css">
+    <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@300;500;700&display=swap" rel="stylesheet">
+</head>
+
+<body class="poppins-font">
+
+    <!-- Navbar -->
+    <nav class="navbar navbar-expand-lg navbar-dark navbar-custom">
+        <div class="container">
+            <a class="navbar-brand fw-bold text-warning" href="index.html">Banca Territorial</a>
+            <button class="navbar-toggler" type="button" data-bs-toggle="collapse" data-bs-target="#menu">
+                <span class="navbar-toggler-icon"></span>
+            </button>
+            <div class="collapse navbar-collapse" id="menu">
+                <ul class="navbar-nav ms-auto align-items-center">
+                    <li class="nav-item"><a class="nav-link text-light" href="index.html">Inicio</a></li>
+                    <li class="nav-item"><a class="nav-link text-light" href="servicios.html">Servicios</a></li>
+                    <li class="nav-item"><a class="nav-link text-light" href="cuentas.html">Cuentas</a></li>
+                    <li class="nav-item"><a class="nav-link active text-warning" href="atm.html">ATM</a></li>
+                    <li class="nav-item"><a class="nav-link text-light" href="contacto.html">Contacto</a></li>
+                    <li class="nav-item ms-3">
+                        <a href="login.html" class="btn btn-warning fw-bold">Iniciar Sesión</a>
+                    </li>
+                </ul>
+            </div>
+        </div>
+    </nav>
+
+    <!-- Hero -->
+    <header class="hero text-center py-5 bg-light">
+        <div class="container">
+            <h1 class="fw-bold">Encuentra nuestros ATM y corresponsales</h1>
+            <p class="lead mb-4">Realiza retiros, depósitos y pagos de servicios de manera rápida y segura.</p>
+        </div>
+    </header>
+
+    <!-- Sección de ATM -->
+    <section class="container py-5">
+        <h2 class="text-center fw-bold mb-4">Ubicaciones Disponibles</h2>
+
+        <!-- Filtro -->
+        <div class="row justify-content-center mb-4">
+            <div class="col-md-6">
+                <div class="input-group">
+                    <input type="text" id="busqueda" class="form-control" placeholder="Buscar por dirección, barrio o municipio">
+                    <button class="btn btn-warning fw-bold" id="btnBuscar">Buscar</button>
+                </div>
+            </div>
+        </div>
+
+        <!-- Contenedor de tarjetas -->
+        <div class="row g-4" id="contenedorATM"></div>
+    </section>
+
+    <!-- Recomendaciones de Seguridad -->
+    <section class="section-dark text-white py-5">
+        <div class="container">
+            <h2 class="text-center fw-bold mb-4">Recomendaciones para su seguridad</h2>
+
+            <div class="row g-4">
+                <div class="col-md-4">
+                    <div class="card service-card h-100 text-dark p-3">
+                        <h5 class="fw-bold text-warning"><i class="bi bi-cash-stack me-2"></i>Transacciones de dinero</h5>
+                        <p class="mb-0">Realice este tipo de transacciones solo en las cajas. Llévelo contado para agilizar y cuéntelo antes de retirarse.</p>
+                    </div>
+                </div>
+
+                <div class="col-md-4">
+                    <div class="card service-card h-100 text-dark p-3">
+                        <h5 class="fw-bold text-warning"><i class="bi bi-phone-fill me-2"></i>Uso de celular</h5>
+                        <p class="mb-0">Está permitido solo en áreas administrativas con la asistencia de un funcionario. Su uso está restringido en cajas.</p>
+                    </div>
+                </div>
+
+                <div class="col-md-4">
+                    <div class="card service-card h-100 text-dark p-3">
+                        <h5 class="fw-bold text-warning"><i class="bi bi-person-lines-fill me-2"></i>Atención en oficina</h5>
+                        <p class="mb-0">Espere a que la persona en caja termine su operación y no ingrese luego de la hora de cierre.</p>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Footer -->
+    <footer class="text-center py-3 footer-custom">
+        <div class="container">
+            <p class="mb-1">© 2025 Banca Territorial. Todos los derechos reservados.</p>
+            <small>
+                <a href="politica_privacidad.html" class="text-warning text-decoration-none">Política de Privacidad</a> |
+                <a href="terminos_condiciones.html" class="text-warning text-decoration-none">Términos y Condiciones</a>
+            </small>
+        </div>
+    </footer>
+
+    <!-- Script para cargar ATM y Corresponsales -->
+    <script>
+        const contenedor = document.getElementById('contenedorATM');
+        const btnBuscar = document.getElementById('btnBuscar');
+        const busqueda = document.getElementById('busqueda');
+        let canalesList = [];
+
+        async function cargarCanales() {
+            try {
+                const res = await fetch('http://localhost:3000/api/canales'); // Ajusta tu endpoint
+                const data = await res.json();
+
+                // Filtramos ATM y Corresponsales
+                canalesList = data.filter(c => (c.tipo === 'ATM' || c.tipo === 'CORRESPONSAL'));
+
+                mostrarCanales(canalesList);
+            } catch (error) {
+                contenedor.innerHTML = `<p class="text-danger">Error al cargar los canales: ${error}</p>`;
+            }
+        }
+
+        function mostrarCanales(lista) {
+            contenedor.innerHTML = '';
+            if (lista.length === 0) {
+                contenedor.innerHTML = '<p class="text-center">No se encontraron ubicaciones disponibles.</p>';
+                return;
+            }
+
+            lista.forEach(c => {
+                const serviciosActivos = Object.entries(c.servicios)
+                    .filter(([key, value]) => value === true)
+                    .map(([key]) => key.replace(/_/g, ' ').replace(/\b\w/g, l => l.toUpperCase()))
+                    .join(', ');
+
+                let icono = c.tipo === 'ATM' ? 'bi-cash-stack' : 'bi-shop';
+                let estadoBadge = '';
+                if (c.estado === 'ACTIVO') estadoBadge = '<span class="badge bg-success ms-2">ACTIVO</span>';
+                else if (c.estado === 'INACTIVO') estadoBadge = '<span class="badge bg-danger ms-2">INACTIVO</span>';
+                else if (c.estado === 'MANTENIMIENTO') estadoBadge = '<span class="badge bg-warning text-dark ms-2">MANTENIMIENTO</span>';
+
+                const card = document.createElement('div');
+                card.className = 'col-md-4';
+                card.innerHTML = `
+                    <div class="card service-card p-3 shadow-sm h-100 d-flex flex-column">
+                        <h5 class="fw-bold"><i class="bi ${icono} me-2"></i>${c.tipo} ${estadoBadge}</h5>
+                        <p><i class="bi bi-geo-alt-fill text-success"></i> Dirección: ${c.direccion}</p>
+                        <p><i class="bi bi-house-fill text-success"></i> Barrio: ${c.barrio.nombre}</p>
+                        <p><i class="bi bi-building text-success"></i> Municipio: ${c.barrio.comuna.municipio.nombre}</p>
+                        <p><i class="bi bi-clock-fill text-success"></i> Horario: ${c.horario}</p>
+                        <p><i class="bi bi-check2-circle text-success"></i> Servicios: ${serviciosActivos}</p>
+                        <div class="mt-auto">
+                            <a href="https://www.google.com/maps/search/?api=1&query=${c.latitud},${c.longitud}" 
+                               target="_blank" 
+                               class="btn btn-warning btn-sm mt-2 w-100">Ver en mapa</a>
+                        </div>
+                    </div>
+                `;
+                contenedor.appendChild(card);
+            });
+        }
+
+        btnBuscar.addEventListener('click', () => {
+            const filtro = busqueda.value.toLowerCase();
+            const filtradas = canalesList.filter(c =>
+                c.direccion.toLowerCase().includes(filtro) ||
+                c.barrio.nombre.toLowerCase().includes(filtro) ||
+                c.barrio.comuna.municipio.nombre.toLowerCase().includes(filtro)
+            );
+            mostrarCanales(filtradas);
+        });
+
+        cargarCanales();
+    </script>
+
+    <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/js/bootstrap.bundle.min.js"></script>
+</body>
+
+</html>

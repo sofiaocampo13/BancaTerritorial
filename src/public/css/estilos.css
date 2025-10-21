@@ -1,0 +1,216 @@
+/* estilos.css - Unificado y corregido */
+
+/* ==============================
+   Variables de color
+   ============================== */
+:root{
+  --green: #198754;
+  --dark-green: #1a4d2e;
+  --yellow: #ffc107;
+  --accent: #06bf81; /* aguamarina */
+  --text-dark: #1a1a1a;
+  --card-shadow: 0 2px 6px rgba(0,0,0,0.08);
+}
+
+/* ==============================
+   Global
+   ============================== */
+* { box-sizing: border-box; }
+html,body { height:100%; }
+body{
+  font-family: 'Poppins', sans-serif;
+  color: var(--text-dark);
+  background: #ffffff;
+  -webkit-font-smoothing:antialiased;
+  -moz-osx-font-smoothing:grayscale;
+}
+
+/* ==============================
+   Navbar
+   ============================== */
+.navbar-custom{
+  background-color: #1a4d2e;
+}
+
+/* Si usas .navbar (genérico) también lo cubrimos */
+.navbar, .navbar-custom {
+  background-color: var(--dark-green);
+}
+
+/* Marca y enlaces */
+.navbar-custom .navbar-brand,
+.navbar .navbar-brand {
+  color: var(--yellow);
+  font-weight: 700;
+  text-decoration: none;
+}
+
+.navbar-custom .nav-link,
+.navbar .nav-link {
+  color: #ffffff;
+  transition: color .15s ease;
+}
+
+.navbar-custom .nav-link:hover,
+.navbar .nav-link:hover {
+  color: var(--yellow);
+}
+
+/* Toggler: asegurar visibilidad del icono en fondos oscuros */
+.navbar-custom .navbar-toggler {
+  border-color: rgba(255,255,255,0.08);
+}
+.navbar-custom .navbar-toggler-icon {
+  filter: invert(1) grayscale(1) contrast(1.1);
+}
+
+/* ==============================
+   Hero
+   ============================== */
+.hero {
+  background: linear-gradient(135deg, var(--dark-green), var(--green));
+  color: #fff;
+  padding: 4rem 1rem;
+  text-align: center;
+}
+.hero h1 { font-weight: 700; }
+.hero p.lead { font-size: 1.05rem; }
+
+/* ==============================
+   Tarjetas / servicios
+   ============================== */
+.service-card {
+  border-radius: 12px;
+  transition: transform 0.28s ease, box-shadow .28s ease;
+  box-shadow: var(--card-shadow);
+  background: #fff; /* por defecto */
+}
+
+.service-card:hover{
+  transform: translateY(-6px);
+  box-shadow: 0 8px 24px rgba(0,0,0,0.08);
+}
+
+/* fondo acuamarina para la tarjeta que lo requiere */
+.bg-accent {
+  background-color: var(--accent);
+  color: var(--dark-green);
+}
+
+/* Asegurar buena lectura de íconos/títulos sobre bg-accent */
+.bg-accent .bi { color: var(--green); }
+.bg-accent h5, .bg-accent p { color: var(--text-dark); }
+
+/* ==============================
+   Cards genéricas
+   ============================== */
+.card {
+  border: none;
+  box-shadow: var(--card-shadow);
+  border-radius: 0.6rem;
+}
+.card h5 { font-weight: 600; }
+.card p { margin-bottom: .5rem; }
+
+/* ==============================
+   Botones personalizados
+   ============================== */
+.btn-primary-custom {
+  background-color: var(--green);
+  border: none;
+  color: #fff;
+  padding: .5rem .9rem;
+  font-weight: 700;
+  border-radius: .35rem;
+}
+.btn-primary-custom:hover{ background-color: #146b3f; }
+
+/* Botón amarillo personalizado (diferente de .btn-warning de bootstrap si quieres) */
+.btn-warning-custom {
+  background-color: var(--yellow);
+  border: none;
+  color: var(--dark-green);
+  font-weight: 700;
+  padding: .55rem 1rem;
+  border-radius: .35rem;
+}
+.btn-warning-custom:hover { background-color: #e0a800; }
+
+/* Compatibilidad si usas clases bootstrap estándar */
+.btn-warning {
+  background-color: var(--yellow);
+  border: none;
+  color: var(--dark-green);
+  font-weight: 700;
+}
+.btn-warning:hover { background-color: #e0a800; }
+
+.btn-consultar {
+    display: inline-block; /* evita colapso de márgenes */
+    margin-top: 15px; 
+    background-color: #ffc107; /* amarillo */
+    color: #1a4d2e !important; /* verde del texto */
+    border: none;
+    border-radius: 8px;
+    padding: 12px 28px;
+    font-size: 1.1rem;
+    font-weight: bold;
+    text-decoration: none; /* quita el subrayado */
+    transition: background-color 0.3s ease, transform 0.2s ease;
+    cursor: pointer;
+}
+
+.btn-consultar:hover {
+    background-color: #c5a807;
+    color: #145c38 !important;
+    text-decoration: none; /* asegura que no aparezca en hover */
+    transform: scale(1.05);
+}
+
+/* ==============================
+   Secciones oscuras y footer
+   ============================== */
+/* Sección con fondo oscuro y padding uniforme */
+.section-dark {
+    background-color: var(--dark-green); /* fondo verde oscuro */
+    color: #fff !important; /* texto blanco */
+    padding: 4rem 2rem; /* 4rem arriba/abajo, 2rem lados */
+}
+
+/* Para mejorar responsividad */
+@media (min-width: 768px) {
+    .section-dark {
+        padding: 5rem 3rem; /* más espacio en pantallas medianas */
+    }
+}
+
+@media (min-width: 1200px) {
+    .section-dark {
+        padding: 6rem 5rem; /* más espacio en pantallas grandes */
+    }
+}
+.section-dark a { color: var(--yellow); }
+
+.alt-dark {
+  background-color: #145c3d; /* verde más oscuro */
+}
+
+.footer-custom {
+  background-color: var(--green);
+  color: #fff;
+  padding: 1rem 0;
+  text-align: center;
+}
+.footer-custom a { color: var(--yellow); text-decoration: none; }
+.footer-custom a:hover { text-decoration: underline; }
+
+/* ==============================
+   Utilidades y pequeños ajustes
+   ============================== */
+.text-accent { color: var(--accent) !important; }
+.fs-1 { line-height: 1; } /* ajustar iconos grandes */
+
+@media (max-width: 768px){
+  .hero { padding: 3rem 1rem; }
+  .service-card { padding: 1.4rem; }
+}

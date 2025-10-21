@@ -1,0 +1,148 @@
+<!DOCTYPE html>
+<html lang="es">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Login - Banca Territorial</title>
+    <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/css/bootstrap.min.css" rel="stylesheet">
+    <link rel="stylesheet" href="./css/estilos.css">
+    <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/bootstrap-icons/font/bootstrap-icons.css">
+    <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@300;500;700&display=swap" rel="stylesheet">
+</head>
+
+<body class="poppins-font">
+
+    <!-- Navbar -->
+    <nav class="navbar navbar-expand-lg navbar-dark navbar-custom">
+        <div class="container">
+            <a class="navbar-brand fw-bold text-warning" href="index.html">Banca Territorial</a>
+            <button class="navbar-toggler" type="button" data-bs-toggle="collapse" data-bs-target="#menu">
+                <span class="navbar-toggler-icon"></span>
+            </button>
+            <div class="collapse navbar-collapse" id="menu">
+                <ul class="navbar-nav ms-auto align-items-center">
+                    <li class="nav-item"><a class="nav-link text-light" href="index.html">Inicio</a></li>
+                    <li class="nav-item"><a class="nav-link text-light" href="oficinas.html">Oficinas</a></li>
+                    <li class="nav-item ms-3">
+                        <a href="login.html" class="btn btn-warning fw-bold">Iniciar Sesión</a>
+                    </li>
+                </ul>
+            </div>
+        </div>
+    </nav>
+
+    <!-- Hero / Formulario Login -->
+    <section class="hero d-flex align-items-center justify-content-center py-5">
+        <div class="container" style="max-width: 400px;">
+            <div class="card shadow-sm p-4">
+                <h2 class="text-center fw-bold mb-3">¡Hola, nos alegra tenerte por aquí!</h2>
+                <p class="text-center mb-4">Seleccione su tipo de documento e ingrese sus credenciales</p>
+
+                <!-- Mensaje de error -->
+                <div id="mensajeError" class="alert alert-danger d-none" role="alert">
+                    Datos incorrectos, por favor verifique.
+                </div>
+
+                <form id="loginForm">
+                    <!-- Tipo de documento -->
+                    <div class="mb-3">
+                        <label for="tipoDocumento" class="form-label fw-bold">Tipo de documento</label>
+                        <select id="tipoDocumento" class="form-select" required>
+                            <option value="" selected disabled>Seleccione</option>
+                            <option value="CC">Cédula de Ciudadanía (CC)</option>
+                            <option value="TI">Tarjeta de Identidad (TI)</option>
+                            <option value="CE">Cédula de Extranjería (CE)</option>
+                            <option value="NIT">NIT</option>
+                        </select>
+                    </div>
+
+                    <!-- Número de documento -->
+                    <div class="mb-3">
+                        <label for="numeroDocumento" class="form-label fw-bold">Número de documento</label>
+                        <input type="text" class="form-control" id="numeroDocumento" placeholder="Ingrese su número"
+                            required>
+                    </div>
+
+                    <!-- Clave virtual -->
+                    <div class="mb-3">
+                        <label for="claveVirtual" class="form-label fw-bold">Clave virtual</label>
+                        <input type="password" class="form-control" id="claveVirtual" placeholder="Ingrese su clave"
+                            required>
+                    </div>
+
+                    <div class="d-grid">
+                        <button type="submit" class="btn btn-warning btn-consultar fw-bold">Acceder</button>
+                    </div>
+
+                    <div class="text-center mt-3">
+                        <a href="#" class="text-warning text-decoration-none">¿Olvidó su clave virtual?</a>
+                    </div>
+                </form>
+            </div>
+        </div>
+    </section>
+
+    <!-- Footer -->
+    <footer class="text-center py-3 footer-custom mt-auto">
+        <div class="container">
+            <p class="mb-1">© 2025 Banca Territorial. Todos los derechos reservados.</p>
+            <small>
+                <a href="politica_privacidad.html" class="text-warning text-decoration-none">Política de Privacidad</a> |
+                <a href="terminos_condiciones.html" class="text-warning text-decoration-none">Términos y Condiciones</a>
+            </small>
+        </div>
+    </footer>
+
+    <!-- Script de Bootstrap -->
+    <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/js/bootstrap.bundle.min.js"></script>
+
+    <!-- Script de login -->
+    <script>
+        const loginForm = document.getElementById('loginForm');
+        const mensajeError = document.getElementById('mensajeError');
+
+        loginForm.addEventListener('submit', async function (e) {
+            e.preventDefault();
+
+            const tipo = document.getElementById('tipoDocumento').value;
+            const numero = document.getElementById('numeroDocumento').value.trim();
+            const clave = document.getElementById('claveVirtual').value.trim();
+
+            if (!tipo || !numero || !clave) {
+                mensajeError.textContent = "Por favor complete todos los campos";
+                mensajeError.classList.remove('d-none');
+                return;
+            }
+
+            try {
+                const res = await fetch('http://localhost:3000/api/auth/loginCliente', {
+                    method: 'POST',
+                    headers: { 'Content-Type': 'application/json' },
+                    body: JSON.stringify({ tipo_identificacion: tipo, numero_identificacion: numero, clave_virtual: clave })
+                });
+
+                const data = await res.json();
+                console.log('Login response:', data);
+
+                if (res.ok && data.token) {
+                    localStorage.setItem('token', data.token);
+                    window.location.href = "interfazCliente.html";
+                } else {
+                    mensajeError.textContent = data.error || "Datos incorrectos, por favor verifique";
+                    mensajeError.classList.remove('d-none');
+                }
+            } catch (err) {
+                mensajeError.textContent = "Error de conexión al servidor";
+                mensajeError.classList.remove('d-none');
+                console.error(err);
+            }
+        });
+    </script>
+</body>
+
+</html>
+
+</body>
+
+</html>

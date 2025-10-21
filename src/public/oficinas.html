@@ -1,0 +1,216 @@
+<!DOCTYPE html>
+<html lang="es">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Oficinas - Banca Territorial</title>
+    <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/css/bootstrap.min.css" rel="stylesheet">
+    <link rel="stylesheet" href="./css/estilos.css">
+    <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/bootstrap-icons/font/bootstrap-icons.css">
+    <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@300;500;700&display=swap" rel="stylesheet">
+</head>
+
+<body class="poppins-font">
+
+    <!-- Navbar -->
+    <nav class="navbar navbar-expand-lg navbar-dark navbar-custom">
+        <div class="container">
+            <a class="navbar-brand fw-bold text-warning" href="index.html">Banca Territorial</a>
+            <button class="navbar-toggler" type="button" data-bs-toggle="collapse" data-bs-target="#menu">
+                <span class="navbar-toggler-icon"></span>
+            </button>
+            <div class="collapse navbar-collapse" id="menu">
+                <ul class="navbar-nav ms-auto align-items-center">
+                    <li class="nav-item"><a class="nav-link text-light" href="index.html">Inicio</a></li>
+                    <li class="nav-item"><a class="nav-link text-light" href="servicios.html">Servicios</a></li>
+                    <li class="nav-item"><a class="nav-link active text-warning" href="oficinas.html">Oficinas</a></li>
+                    <li class="nav-item"><a class="nav-link text-light" href="atm.html">ATM</a></li>
+                    <li class="nav-item"><a class="nav-link text-light" href="contacto.html"">Contacto</a></li>
+                    <li class="nav-item ms-3">
+                        <a href="login.html" class="btn btn-warning fw-bold">Iniciar Sesión</a>
+                    </li>
+                </ul>
+            </div>
+        </div>
+    </nav>
+
+    <!-- Hero -->
+    <header class="hero text-center py-5 bg-light">
+        <div class="container">
+            <h1 class="fw-bold">Encuentra nuestras oficinas</h1>
+            <p class="lead mb-4">Consulta la ubicación y los horarios de nuestras oficinas en todo el país.</p>
+        </div>
+    </header>
+
+    <!-- Sección de Oficinas -->
+    <section class="container py-5">
+        <h2 class="text-center fw-bold mb-4">Oficinas Disponibles</h2>
+
+        <!-- Filtro -->
+        <div class="row justify-content-center mb-4">
+            <div class="col-md-6">
+                <div class="input-group">
+                    <input type="text" id="busqueda" class="form-control" placeholder="Buscar por dirección, barrio o municipio">
+                    <button class="btn btn-warning fw-bold" id="btnBuscar">Buscar</button>
+                </div>
+            </div>
+        </div>
+
+        <!-- Contenedor de tarjetas -->
+        <div class="row g-4" id="contenedorOficinas"></div>
+    </section>
+
+    <!-- Recomendaciones de Seguridad -->
+    <section class="section-dark text-white py-5">
+        <div class="container">
+            <h2 class="text-center fw-bold mb-4">Recomendaciones para su seguridad</h2>
+
+            <div class="row g-4">
+                <div class="col-md-4">
+                    <div class="card service-card h-100 text-dark p-3">
+                        <h5 class="fw-bold text-warning"><i class="bi bi-cash-stack me-2"></i>Transacciones de dinero</h5>
+                        <p class="mb-0">Realice este tipo de transacciones solo en las cajas. Llévelo contado para agilizar y cuéntelo antes de retirarse.</p>
+                    </div>
+                </div>
+
+                <div class="col-md-4">
+                    <div class="card service-card h-100 text-dark p-3">
+                        <h5 class="fw-bold text-warning"><i class="bi bi-phone-fill me-2"></i>Uso de celular</h5>
+                        <p class="mb-0">Está permitido solo en áreas administrativas con la asistencia de un funcionario. Su uso está restringido en cajas.</p>
+                    </div>
+                </div>
+
+                <div class="col-md-4">
+                    <div class="card service-card h-100 text-dark p-3">
+                        <h5 class="fw-bold text-warning"><i class="bi bi-person-lines-fill me-2"></i>Atención en oficina</h5>
+                        <p class="mb-0">Espere a que la persona en caja termine su operación y no ingrese luego de la hora de cierre.</p>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Atención Preferencial -->
+    <section class="container py-5">
+        <h2 class="text-center fw-bold mb-4 text-success">Atención preferencial en Banca Territorial</h2>
+        <p class="text-center mb-4">Priorizamos su bienestar. Ofrecemos atención preferencial en nuestras oficinas para:</p>
+
+        <div class="row justify-content-center g-4">
+            <div class="col-md-3">
+                <div class="card service-card h-100 text-center p-3">
+                    <i class="bi bi-gender-female text-danger fs-1 mb-2"></i>
+                    <p class="fw-bold">Personas en estado de embarazo</p>
+                </div>
+            </div>
+            <div class="col-md-3">
+                <div class="card service-card h-100 text-center p-3">
+                    <i class="bi bi-person-hearts text-info fs-1 mb-2"></i>
+                    <p class="fw-bold">Personas con niños de brazos</p>
+                </div>
+            </div>
+            <div class="col-md-3">
+                <div class="card service-card h-100 text-center p-3">
+                    <i class="bi bi-person-fill text-secondary fs-1 mb-2"></i>
+                    <p class="fw-bold">Adultos mayores</p>
+                </div>
+            </div>
+            <div class="col-md-3">
+                <div class="card service-card h-100 text-center p-3">
+                    <i class="bi bi-universal-access text-success fs-1 mb-2"></i>
+                    <p class="fw-bold">Personas con discapacidad o enfermedades</p>
+                </div>
+            </div>
+        </div>
+
+        <div class="alert alert-info mt-4 text-center" role="alert">
+            <i class="bi bi-info-circle-fill me-2"></i>
+            Si necesita atención preferencial, identifíquese en la Dirección Administrativa de la oficina. Allí le indicarán el módulo correspondiente.
+        </div>
+    </section>
+
+    <!-- Footer -->
+    <footer class="text-center py-3 footer-custom">
+        <div class="container">
+            <p class="mb-1">© 2025 Banca Territorial. Todos los derechos reservados.</p>
+            <small>
+                <a href="politica_privacidad.html" class="text-warning text-decoration-none">Política de Privacidad</a> |
+                <a href="terminos_condiciones.html" class="text-warning text-decoration-none">Términos y Condiciones</a>
+            </small>
+        </div>
+    </footer>
+
+    <!-- Script para cargar oficinas -->
+    <script>
+        const contenedor = document.getElementById('contenedorOficinas');
+        const btnBuscar = document.getElementById('btnBuscar');
+        const busqueda = document.getElementById('busqueda');
+        let oficinasList = [];
+
+        async function cargarOficinas() {
+            try {
+                const res = await fetch('http://localhost:3000/api/canales'); // Ajusta tu endpoint
+                const data = await res.json();
+
+                oficinasList = data.filter(c =>
+                    c.tipo === 'OFICINA' &&
+                    c.servicios.consulta === true
+                );
+
+                mostrarOficinas(oficinasList);
+            } catch (error) {
+                contenedor.innerHTML = `<p class="text-danger">Error al cargar las oficinas: ${error}</p>`;
+            }
+        }
+
+        function mostrarOficinas(list) {
+            contenedor.innerHTML = '';
+            if (list.length === 0) {
+                contenedor.innerHTML = '<p class="text-center">No se encontraron oficinas disponibles.</p>';
+                return;
+            }
+
+            list.forEach(o => {
+                const serviciosActivos = Object.entries(o.servicios)
+                    .filter(([_, value]) => value === true)
+                    .map(([key]) => key.replace(/_/g, ' ').replace(/\b\w/g, l => l.toUpperCase()))
+                    .join(', ');
+
+                const card = document.createElement('div');
+                card.className = 'col-md-4';
+                card.innerHTML = `
+                    <div class="card service-card p-3 shadow-sm h-100 d-flex flex-column">
+                        <h5 class="fw-bold">${o.tipo}</h5>
+                        <p><i class="bi bi-geo-alt-fill text-success"></i> Dirección: ${o.direccion}</p>
+                        <p><i class="bi bi-house-fill text-success"></i> Barrio: ${o.barrio.nombre}</p>
+                        <p><i class="bi bi-building text-success"></i> Municipio: ${o.barrio.comuna.municipio.nombre}</p>
+                        <p><i class="bi bi-clock-fill text-success"></i> Horario: ${o.horario}</p>
+                        <p><i class="bi bi-check2-circle text-success"></i> Servicios: ${serviciosActivos}</p>
+                        <div class="mt-auto">
+                            <a href="https://www.google.com/maps/search/?api=1&query=${o.latitud},${o.longitud}" 
+                               target="_blank" 
+                               class="btn btn-warning btn-sm mt-2 w-100">Ver en mapa</a>
+                        </div>
+                    </div>
+                `;
+                contenedor.appendChild(card);
+            });
+        }
+
+        btnBuscar.addEventListener('click', () => {
+            const filtro = busqueda.value.toLowerCase();
+            const filtradas = oficinasList.filter(o =>
+                o.direccion.toLowerCase().includes(filtro) ||
+                o.barrio.nombre.toLowerCase().includes(filtro) ||
+                o.barrio.comuna.municipio.nombre.toLowerCase().includes(filtro)
+            );
+            mostrarOficinas(filtradas);
+        });
+
+        cargarOficinas();
+    </script>
+
+    <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/js/bootstrap.bundle.min.js"></script>
+</body>
+
+</html>

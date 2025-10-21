@@ -1,0 +1,153 @@
+<!DOCTYPE html>
+<html lang="es">
+
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Servicios - Banca Territorial</title>
+  <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/css/bootstrap.min.css" rel="stylesheet">
+  <link rel="stylesheet" href="./css/estilos.css">
+  <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/bootstrap-icons/font/bootstrap-icons.css">
+  <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@300;500;700&display=swap" rel="stylesheet">
+</head>
+
+<body class="poppins-font">
+
+  <!-- Navbar -->
+  <nav class="navbar navbar-expand-lg navbar-dark navbar-custom">
+    <div class="container">
+      <a class="navbar-brand fw-bold text-warning" href="#">Banca Territorial</a>
+      <button class="navbar-toggler" type="button" data-bs-toggle="collapse" data-bs-target="#menu">
+        <span class="navbar-toggler-icon"></span>
+      </button>
+      <div class="collapse navbar-collapse" id="menu">
+        <ul class="navbar-nav ms-auto align-items-center">
+          <li class="nav-item"><a class="nav-link text-light" href="index.html">Inicio</a></li>
+          <li class="nav-item"><a class="nav-link text-light" href="servicios.html">Servicios</a></li>
+          <li class="nav-item"><a class="nav-link text-light" href="cuentas.html">Cuentas</a></li>
+          <li class="nav-item"><a class="nav-link text-light" href="atm.html">ATM</a></li>
+          <li class="nav-item"><a class="nav-link text-light" href="contacto.html">Contacto</a></li>
+          <li class="nav-item ms-3">
+            <a href="login.html" class="btn btn-warning fw-bold">Iniciar Sesión</a>
+          </li>
+        </ul>
+      </div>
+    </div>
+  </nav>
+
+  <!-- Hero -->
+  <header class="hero text-center py-5 bg-light">
+    <div class="container">
+      <h1 class="fw-bold">Nuestros Servicios</h1>
+      <p class="lead">Descubre todos los servicios que Banca Territorial pone a tu disposición de manera fácil y segura.</p>
+      <a href="login.html" class="btn btn-warning btn-lg mt-3 fw-bold">Accede a nuestros servicios</a>
+    </div>
+  </header>
+
+  <!-- Sección Servicios -->
+  <section class="container py-5">
+    <h2 class="text-center fw-bold mb-4">Servicios Disponibles</h2>
+    <div class="row g-4">
+
+      <div class="col-md-4">
+        <div class="card service-card text-center p-4 border-0 shadow-sm h-100">
+          <i class="bi bi-credit-card-2-front fs-1 text-warning"></i>
+          <h5 class="mt-3 fw-bold">Cuentas</h5>
+          <p>Administra tus cuentas, consulta movimientos y realiza operaciones básicas de manera segura.</p>
+          <a href="cuentas.html" class="btn btn-warning fw-bold">Ver más</a>
+        </div>
+      </div>
+
+      <div class="col-md-4">
+        <div class="card service-card text-center p-4 border-0 shadow-sm h-100">
+          <i class="bi bi-cash-stack fs-1 text-warning"></i>
+          <h5 class="mt-3 fw-bold">Transacciones</h5>
+          <p>Realiza transferencias, pagos y depósitos con rapidez y seguridad desde tu banca en línea.</p>
+          <a href="login.html" class="btn btn-warning fw-bold">Acceder</a>
+        </div>
+      </div>
+
+      <div class="col-md-4">
+        <div class="card service-card text-center p-4 border-0 shadow-sm h-100">
+          <i class="bi bi-geo-alt fs-1 text-warning"></i>
+          <h5 class="mt-3 fw-bold">ATM</h5>
+          <p>Encuentra los cajeros automáticos más cercanos y realiza retiros o depósitos las 24 horas.</p>
+          <a href="atm.html" class="btn btn-warning fw-bold">Ver ATM</a>
+        </div>
+      </div>
+
+      <div class="col-md-4">
+        <div class="card service-card text-center p-4 border-0 shadow-sm h-100">
+          <i class="bi bi-bank fs-1 text-warning"></i>
+          <h5 class="mt-3 fw-bold">Créditos</h5>
+          <p>Solicita préstamos personales, comerciales o hipotecarios de manera rápida y con condiciones claras.</p>
+          <a href="login.html" class="btn btn-warning fw-bold">Solicitar</a>
+        </div>
+      </div>
+
+      <div class="col-md-4">
+        <div class="card service-card text-center p-4 border-0 shadow-sm h-100">
+          <i class="bi bi-shield-check fs-1 text-warning"></i>
+          <h5 class="mt-3 fw-bold">Seguros</h5>
+          <p>Protege lo que más quieres con seguros de vida, salud, hogar y más, con asesoría experta.</p>
+          <a href="login.html" class="btn btn-warning fw-bold">Contratar</a>
+        </div>
+      </div>
+
+      <div class="col-md-4">
+        <div class="card service-card text-center p-4 border-0 shadow-sm h-100">
+          <i class="bi bi-graph-up fs-1 text-warning"></i>
+          <h5 class="mt-3 fw-bold">Inversiones</h5>
+          <p>Invierte en productos y portafolios diseñados para diferentes perfiles de riesgo con total confianza.</p>
+          <a href="login.html" class="btn btn-warning fw-bold">Invertir</a>
+        </div>
+      </div>
+
+    </div>
+  </section>
+
+  <!-- Recomendaciones de Seguridad -->
+  <section class="section-dark text-white py-5">
+    <div class="container">
+      <h2 class="text-center fw-bold mb-4">Recomendaciones para su seguridad</h2>
+
+      <div class="row g-4">
+        <div class="col-md-4">
+          <div class="card service-card h-100 text-dark p-3">
+            <h5 class="fw-bold text-warning"><i class="bi bi-cash-stack me-2"></i>Transacciones de dinero</h5>
+            <p class="mb-0">Realice transacciones solo en los canales oficiales y evite compartir información sensible.</p>
+          </div>
+        </div>
+
+        <div class="col-md-4">
+          <div class="card service-card h-100 text-dark p-3">
+            <h5 class="fw-bold text-warning"><i class="bi bi-phone-fill me-2"></i>Uso seguro de aplicaciones</h5>
+            <p class="mb-0">No acceda desde redes públicas y siempre cierre sesión al terminar sus operaciones.</p>
+          </div>
+        </div>
+
+        <div class="col-md-4">
+          <div class="card service-card h-100 text-dark p-3">
+            <h5 class="fw-bold text-warning"><i class="bi bi-shield-lock me-2"></i>Protección de datos</h5>
+            <p class="mb-0">Nunca comparta contraseñas ni códigos de seguridad con terceros. Banca Territorial nunca los pedirá.</p>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- Footer -->
+  <footer class="text-center py-3 footer-custom">
+    <div class="container">
+      <p class="mb-1">© 2025 Banca Territorial. Todos los derechos reservados.</p>
+      <small>
+        <a href="politica_privacidad.html" class="text-warning text-decoration-none">Política de Privacidad</a> |
+        <a href="terminos_condiciones.html" class="text-warning text-decoration-none">Términos y Condiciones</a>
+      </small>
+    </div>
+  </footer>
+
+  <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/js/bootstrap.bundle.min.js"></script>
+</body>
+
+</html>
